@@ -22,8 +22,6 @@
                 <a href="#mcp-transformers">MCP + Transformers</a>
                 <a href="#example">Example</a>
                 <a href="#ecosystem">Ecosystem</a>
-                <a href="#getting-started">Get Started</a>
-                <a href="#faq">FAQ</a>
             </div>
         </div>
     </nav>
@@ -233,34 +231,6 @@
                     <div class="qkv-step-item">
                         <span class="qkv-step-num">4</span>
                         <span>Multiply by V to get the <strong>weighted combination</strong> of value vectors</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Temperature Interactive -->
-            <div class="temperature-section reveal">
-                <h3>Temperature: Controlling Creativity</h3>
-                <p class="section-subtitle" style="margin-bottom:2rem">The temperature parameter controls randomness in output generation</p>
-                <div class="temp-demo" id="temp-demo">
-                    <div class="temp-slider-wrap">
-                        <label for="temp-slider">Temperature: <span id="temp-value">1.0</span></label>
-                        <input type="range" id="temp-slider" min="0.1" max="2.0" step="0.1" value="1.0">
-                        <div class="temp-labels">
-                            <span>0.1 (Deterministic)</span>
-                            <span>1.0 (Balanced)</span>
-                            <span>2.0 (Creative)</span>
-                        </div>
-                    </div>
-                    <div class="temp-bars" id="temp-bars">
-                        <div class="temp-bar-item"><span class="temp-word">"work"</span><div class="temp-track"><div class="temp-fill" id="tb0"></div></div><span class="temp-pct" id="tp0">62%</span></div>
-                        <div class="temp-bar-item"><span class="temp-word">"function"</span><div class="temp-track"><div class="temp-fill" id="tb1"></div></div><span class="temp-pct" id="tp1">18%</span></div>
-                        <div class="temp-bar-item"><span class="temp-word">"learn"</span><div class="temp-track"><div class="temp-fill" id="tb2"></div></div><span class="temp-pct" id="tp2">11%</span></div>
-                        <div class="temp-bar-item"><span class="temp-word">"think"</span><div class="temp-track"><div class="temp-fill" id="tb3"></div></div><span class="temp-pct" id="tp3">6%</span></div>
-                        <div class="temp-bar-item"><span class="temp-word">"dream"</span><div class="temp-track"><div class="temp-fill" id="tb4"></div></div><span class="temp-pct" id="tp4">3%</span></div>
-                    </div>
-                    <div class="temp-explanation" id="temp-explanation">
-                        At <strong>temperature 1.0</strong>, the model uses the raw probability distribution as-is.
-                        This produces a balanced mix of likely and creative outputs.
                     </div>
                 </div>
             </div>
@@ -516,45 +486,159 @@
                 <p class="section-subtitle">A step-by-step walkthrough of the protocol in action</p>
             </div>
 
-            <!-- MCP Architecture Diagram -->
+            <!-- MCP Architecture Diagram — Proper SVG -->
             <div class="mcp-architecture reveal">
                 <div class="mcp-arch-title">MCP Architecture Overview</div>
-                <div class="mcp-arch-diagram">
-                    <div class="mcp-arch-col">
-                        <div class="mcp-arch-label">Host Application</div>
-                        <div class="mcp-arch-box host-box">
-                            <div class="mcp-arch-inner">
-                                <div class="mcp-arch-item ai-model-box">AI Model<br><small>(LLM / Transformer)</small></div>
-                                <div class="mcp-arch-item client-box">MCP Client</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mcp-arch-connector">
-                        <div class="connector-line">
-                            <div class="connector-pulse"></div>
-                        </div>
-                        <span class="connector-label">MCP Protocol<br><small>JSON-RPC 2.0</small></span>
-                        <div class="connector-line">
-                            <div class="connector-pulse delay"></div>
-                        </div>
-                    </div>
-                    <div class="mcp-arch-col">
-                        <div class="mcp-arch-label">MCP Servers</div>
-                        <div class="mcp-arch-box server-box">
-                            <div class="mcp-arch-item server-item s1">
-                                <span class="server-icon">&#128451;</span> Database Server
-                            </div>
-                            <div class="mcp-arch-item server-item s2">
-                                <span class="server-icon">&#128194;</span> File System Server
-                            </div>
-                            <div class="mcp-arch-item server-item s3">
-                                <span class="server-icon">&#127760;</span> API Server
-                            </div>
-                            <div class="mcp-arch-item server-item s4">
-                                <span class="server-icon">&#128295;</span> Custom Tools
-                            </div>
-                        </div>
-                    </div>
+                <div class="mcp-arch-svg-wrap">
+                    <svg class="mcp-arch-svg" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="archGradPrimary" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                            <linearGradient id="archGradAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#0ea5e9"/>
+                                <stop offset="100%" style="stop-color:#06b6d4"/>
+                            </linearGradient>
+                            <linearGradient id="archGradGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981"/>
+                                <stop offset="100%" style="stop-color:#059669"/>
+                            </linearGradient>
+                            <linearGradient id="archGradAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f59e0b"/>
+                                <stop offset="100%" style="stop-color:#d97706"/>
+                            </linearGradient>
+                            <linearGradient id="archArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#6366f1"/>
+                                <stop offset="100%" style="stop-color:#0ea5e9"/>
+                            </linearGradient>
+                            <filter id="archShadow" x="-4%" y="-4%" width="108%" height="108%">
+                                <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#000" flood-opacity="0.08"/>
+                            </filter>
+                            <filter id="archGlow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feGaussianBlur stdDeviation="4" result="glow"/>
+                                <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                            <marker id="arrowHead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto" fill="url(#archArrowGrad)">
+                                <polygon points="0 0, 10 3.5, 0 7"/>
+                            </marker>
+                            <marker id="arrowHeadBack" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto" fill="url(#archArrowGrad)">
+                                <polygon points="10 0, 0 3.5, 10 7"/>
+                            </marker>
+                        </defs>
+
+                        <!-- HOST APPLICATION outer box -->
+                        <rect x="20" y="20" width="330" height="480" rx="16" fill="#f8f9ff" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 3" filter="url(#archShadow)"/>
+                        <text x="185" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#6366f1" letter-spacing="0.08em" text-transform="uppercase">HOST APPLICATION</text>
+
+                        <!-- User / IDE box -->
+                        <rect x="55" y="72" width="260" height="64" rx="12" fill="white" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" filter="url(#archShadow)"/>
+                        <text x="90" y="102" font-size="22">&#128100;</text>
+                        <text x="116" y="100" font-size="14" font-weight="700" fill="#1e293b">User / IDE</text>
+                        <text x="116" y="118" font-size="11" fill="#64748b">Claude Desktop, Cursor, VS Code</text>
+
+                        <!-- AI Model (LLM) box -->
+                        <rect x="55" y="156" width="260" height="80" rx="12" fill="url(#archGradPrimary)" filter="url(#archShadow)"/>
+                        <text x="90" y="192" font-size="22">&#129504;</text>
+                        <text x="116" y="190" font-size="15" font-weight="700" fill="white">AI Model (LLM)</text>
+                        <text x="116" y="210" font-size="11" fill="rgba(255,255,255,0.8)">Transformer — GPT, Claude, Gemini, Llama</text>
+                        <text x="116" y="226" font-size="10" fill="rgba(255,255,255,0.6)">Reasoning &bull; Planning &bull; Token Prediction</text>
+
+                        <!-- Arrow: User → AI Model -->
+                        <line x1="185" y1="136" x2="185" y2="156" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+
+                        <!-- MCP Client box -->
+                        <rect x="55" y="260" width="260" height="64" rx="12" fill="white" stroke="#8b5cf6" stroke-width="2" filter="url(#archShadow)"/>
+                        <text x="90" y="290" font-size="22">&#128268;</text>
+                        <text x="116" y="290" font-size="14" font-weight="700" fill="#1e293b">MCP Client</text>
+                        <text x="116" y="308" font-size="11" fill="#64748b">Manages connections to MCP servers</text>
+
+                        <!-- Arrow: AI Model ↔ MCP Client -->
+                        <line x1="170" y1="236" x2="170" y2="260" stroke="url(#archGradPrimary)" stroke-width="2" marker-end="url(#arrowHead)"/>
+                        <line x1="200" y1="260" x2="200" y2="236" stroke="url(#archGradPrimary)" stroke-width="2" marker-end="url(#arrowHead)"/>
+                        <text x="220" y="252" font-size="9" fill="#8b5cf6" font-weight="600">tool calls / results</text>
+
+                        <!-- Transport Layer label inside Host -->
+                        <rect x="55" y="348" width="260" height="40" rx="8" fill="#f0f3fa" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+                        <text x="185" y="372" text-anchor="middle" font-size="11" font-weight="600" fill="#64748b">Transport: stdio | Streamable HTTP</text>
+
+                        <!-- Arrow: MCP Client → Transport -->
+                        <line x1="185" y1="324" x2="185" y2="348" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+
+                        <!-- Protocol label in Host -->
+                        <rect x="55" y="408" width="260" height="36" rx="8" fill="rgba(99,102,241,0.06)" stroke="rgba(99,102,241,0.15)" stroke-width="1"/>
+                        <text x="185" y="430" text-anchor="middle" font-size="11" font-weight="700" fill="#6366f1">JSON-RPC 2.0 Protocol</text>
+
+                        <!-- Arrow: Transport → Protocol -->
+                        <line x1="185" y1="388" x2="185" y2="408" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+
+                        <!-- ═════ PROTOCOL BRIDGE (center) ═════ -->
+                        <rect x="375" y="180" width="210" height="160" rx="16" fill="white" stroke="url(#archArrowGrad)" stroke-width="2.5" filter="url(#archShadow)"/>
+                        <text x="480" y="212" text-anchor="middle" font-size="14" font-weight="800" fill="#6366f1">MCP Protocol</text>
+                        <line x1="405" y1="224" x2="555" y2="224" stroke="rgba(0,0,0,0.06)" stroke-width="1"/>
+                        <text x="480" y="248" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">Capabilities Exchange</text>
+                        <text x="480" y="268" text-anchor="middle" font-size="11" fill="#64748b">&#128295; Tools &bull; &#128230; Resources &bull; &#128172; Prompts</text>
+                        <text x="480" y="296" text-anchor="middle" font-size="10" fill="#94a3b8">initialize → list tools → call tool → result</text>
+                        <text x="480" y="316" text-anchor="middle" font-size="10" fill="#94a3b8">Bidirectional &bull; Stateful &bull; Secure</text>
+
+                        <!-- Animated arrows: Host → Protocol Bridge -->
+                        <line x1="350" y1="250" x2="375" y2="250" stroke="url(#archArrowGrad)" stroke-width="2.5" marker-end="url(#arrowHead)">
+                            <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="375" y1="270" x2="350" y2="270" stroke="url(#archArrowGrad)" stroke-width="2.5" marker-start="url(#arrowHeadBack)">
+                            <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" begin="1s"/>
+                        </line>
+                        <text x="362" y="242" text-anchor="middle" font-size="8" fill="#6366f1" font-weight="600" transform="rotate(-90 362 258)">request</text>
+                        <text x="362" y="282" text-anchor="middle" font-size="8" fill="#0ea5e9" font-weight="600" transform="rotate(-90 362 278)">response</text>
+
+                        <!-- Animated arrows: Protocol Bridge → Servers -->
+                        <line x1="585" y1="250" x2="610" y2="250" stroke="url(#archArrowGrad)" stroke-width="2.5" marker-end="url(#arrowHead)">
+                            <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                        </line>
+                        <line x1="610" y1="270" x2="585" y2="270" stroke="url(#archArrowGrad)" stroke-width="2.5" marker-start="url(#arrowHeadBack)">
+                            <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+                        </line>
+
+                        <!-- ═════ MCP SERVERS (right) ═════ -->
+                        <rect x="610" y="20" width="330" height="480" rx="16" fill="#f0fdf9" stroke="#10b981" stroke-width="2" stroke-dasharray="6 3" filter="url(#archShadow)"/>
+                        <text x="775" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981" letter-spacing="0.08em">MCP SERVERS</text>
+
+                        <!-- Server A: Database -->
+                        <rect x="640" y="72" width="270" height="80" rx="12" fill="white" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" filter="url(#archShadow)"/>
+                        <rect x="652" y="84" width="44" height="44" rx="10" fill="url(#archGradGreen)"/>
+                        <text x="674" y="114" text-anchor="middle" font-size="20" fill="white">&#128451;</text>
+                        <text x="710" y="100" font-size="13" font-weight="700" fill="#1e293b">Database Server</text>
+                        <text x="710" y="117" font-size="10" fill="#64748b">PostgreSQL, MySQL, MongoDB</text>
+                        <text x="710" y="138" font-size="9" fill="#94a3b8">Tools: query, insert, update, schema</text>
+
+                        <!-- Server B: Filesystem -->
+                        <rect x="640" y="168" width="270" height="80" rx="12" fill="white" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" filter="url(#archShadow)"/>
+                        <rect x="652" y="180" width="44" height="44" rx="10" fill="url(#archGradAccent)"/>
+                        <text x="674" y="210" text-anchor="middle" font-size="20" fill="white">&#128194;</text>
+                        <text x="710" y="196" font-size="13" font-weight="700" fill="#1e293b">File System Server</text>
+                        <text x="710" y="213" font-size="10" fill="#64748b">Local &amp; cloud file access</text>
+                        <text x="710" y="234" font-size="9" fill="#94a3b8">Tools: read, write, search, list</text>
+
+                        <!-- Server C: API / Web -->
+                        <rect x="640" y="264" width="270" height="80" rx="12" fill="white" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" filter="url(#archShadow)"/>
+                        <rect x="652" y="276" width="44" height="44" rx="10" fill="url(#archGradAmber)"/>
+                        <text x="674" y="306" text-anchor="middle" font-size="20" fill="white">&#127760;</text>
+                        <text x="710" y="292" font-size="13" font-weight="700" fill="#1e293b">API / Web Server</text>
+                        <text x="710" y="309" font-size="10" fill="#64748b">REST, GraphQL, Webhooks</text>
+                        <text x="710" y="330" font-size="9" fill="#94a3b8">Tools: fetch, post, subscribe</text>
+
+                        <!-- Server D: Custom Tools -->
+                        <rect x="640" y="360" width="270" height="80" rx="12" fill="white" stroke="rgba(0,0,0,0.08)" stroke-width="1.5" filter="url(#archShadow)"/>
+                        <rect x="652" y="372" width="44" height="44" rx="10" fill="url(#archGradPrimary)"/>
+                        <text x="674" y="402" text-anchor="middle" font-size="20" fill="white">&#128295;</text>
+                        <text x="710" y="388" font-size="13" font-weight="700" fill="#1e293b">Custom Tools</text>
+                        <text x="710" y="405" font-size="10" fill="#64748b">Jira, Slack, GitHub, Puppeteer</text>
+                        <text x="710" y="426" font-size="9" fill="#94a3b8">Tools: create_issue, send_msg, browse</text>
+
+                        <!-- Data sources labels at bottom-right -->
+                        <rect x="652" y="458" width="246" height="30" rx="6" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.2)" stroke-width="1"/>
+                        <text x="775" y="478" text-anchor="middle" font-size="10" font-weight="600" fill="#10b981">Each server exposes: Tools &bull; Resources &bull; Prompts</text>
+                    </svg>
                 </div>
             </div>
 
@@ -930,218 +1014,6 @@
                 </div>
             </div>
 
-            <!-- Comparison Table -->
-            <div class="comparison-section reveal">
-                <h3>MCP vs Other Approaches</h3>
-                <div class="comparison-table-wrap">
-                    <table class="comparison-table">
-                        <thead>
-                            <tr>
-                                <th>Feature</th>
-                                <th class="highlight-col">MCP</th>
-                                <th>Function Calling</th>
-                                <th>LangChain / LlamaIndex</th>
-                                <th>Custom APIs</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Open Standard</td>
-                                <td class="highlight-col"><span class="table-yes">&#10003;</span></td>
-                                <td><span class="table-no">&#10007;</span> Vendor-specific</td>
-                                <td><span class="table-no">&#10007;</span> Framework</td>
-                                <td><span class="table-no">&#10007;</span></td>
-                            </tr>
-                            <tr>
-                                <td>Model Agnostic</td>
-                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Any model</td>
-                                <td><span class="table-no">&#10007;</span> Tied to provider</td>
-                                <td><span class="table-partial">~</span> Abstraction layer</td>
-                                <td><span class="table-yes">&#10003;</span></td>
-                            </tr>
-                            <tr>
-                                <td>Dynamic Discovery</td>
-                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Auto-discover tools</td>
-                                <td><span class="table-no">&#10007;</span> Pre-defined</td>
-                                <td><span class="table-no">&#10007;</span> Coded in app</td>
-                                <td><span class="table-no">&#10007;</span></td>
-                            </tr>
-                            <tr>
-                                <td>Bidirectional</td>
-                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Full duplex</td>
-                                <td><span class="table-partial">~</span> Request/response</td>
-                                <td><span class="table-partial">~</span></td>
-                                <td><span class="table-partial">~</span></td>
-                            </tr>
-                            <tr>
-                                <td>Built-in Security</td>
-                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Permission model</td>
-                                <td><span class="table-no">&#10007;</span></td>
-                                <td><span class="table-no">&#10007;</span></td>
-                                <td><span class="table-partial">~</span> DIY</td>
-                            </tr>
-                            <tr>
-                                <td>Community Ecosystem</td>
-                                <td class="highlight-col"><span class="table-yes">&#10003;</span> 1000s of servers</td>
-                                <td><span class="table-partial">~</span> Limited</td>
-                                <td><span class="table-yes">&#10003;</span> Good</td>
-                                <td><span class="table-no">&#10007;</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section: Getting Started -->
-    <section id="getting-started" class="section section-alt">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">Quick Start</span>
-                <h2>Getting <span class="gradient-text">Started</span> with MCP</h2>
-                <p class="section-subtitle">Set up your first MCP connection in minutes</p>
-            </div>
-
-            <div class="gs-steps reveal">
-                <div class="gs-step">
-                    <div class="gs-step-num">1</div>
-                    <div class="gs-step-content">
-                        <h4>Choose Your MCP Client</h4>
-                        <p>Pick an application that supports MCP. The easiest way to get started:</p>
-                        <div class="gs-options">
-                            <span class="gs-option">Claude Desktop</span>
-                            <span class="gs-option">Cursor IDE</span>
-                            <span class="gs-option">VS Code + Copilot</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="gs-step">
-                    <div class="gs-step-num">2</div>
-                    <div class="gs-step-content">
-                        <h4>Install an MCP Server</h4>
-                        <p>MCP servers are typically installed via npm or run as Docker containers:</p>
-                        <div class="gs-code">
-                            <code><span class="code-comment"># Install the filesystem MCP server</span></code><br>
-                            <code>npx -y @modelcontextprotocol/server-filesystem /path/to/folder</code><br><br>
-                            <code><span class="code-comment"># Or a database server</span></code><br>
-                            <code>npx -y @modelcontextprotocol/server-postgres postgres://localhost/mydb</code>
-                        </div>
-                    </div>
-                </div>
-                <div class="gs-step">
-                    <div class="gs-step-num">3</div>
-                    <div class="gs-step-content">
-                        <h4>Configure the Connection</h4>
-                        <p>Add the MCP server to your client's configuration file:</p>
-                        <div class="gs-code">
-                            <code>{</code><br>
-                            <code>&nbsp;&nbsp;<span class="code-key">"mcpServers"</span>: {</code><br>
-                            <code>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">"filesystem"</span>: {</code><br>
-                            <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">"command"</span>: <span class="code-string">"npx"</span>,</code><br>
-                            <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">"args"</span>: [<span class="code-string">"-y"</span>, <span class="code-string">"@modelcontextprotocol/server-filesystem"</span>, <span class="code-string">"/path"</span>]</code><br>
-                            <code>&nbsp;&nbsp;&nbsp;&nbsp;}</code><br>
-                            <code>&nbsp;&nbsp;}</code><br>
-                            <code>}</code>
-                        </div>
-                    </div>
-                </div>
-                <div class="gs-step">
-                    <div class="gs-step-num">4</div>
-                    <div class="gs-step-content">
-                        <h4>Start Using It!</h4>
-                        <p>Your AI model now has access to the tools exposed by the server. Ask it to read files, query
-                        databases, or perform any action the server supports. The model discovers available tools automatically.</p>
-                        <div class="gs-example-prompt">
-                            <span class="gs-prompt-label">Example prompt:</span>
-                            "Read the README.md file in my project and suggest improvements."
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section: FAQ -->
-    <section id="faq" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag">FAQ</span>
-                <h2>Frequently Asked <span class="gradient-text-cyan">Questions</span></h2>
-            </div>
-            <div class="faq-list reveal">
-                <div class="faq-item">
-                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                        <span>Is MCP the same as Function Calling in GPT?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>No. Function Calling is a proprietary feature built into specific models (GPT, Claude, etc.) that allows
-                        them to output structured tool calls. MCP is a <strong>transport protocol</strong> that sits between the model
-                        and the tools. Function Calling defines <em>how the model requests a tool</em>, while MCP defines
-                        <em>how tools are discovered, connected, and executed</em>. They work together — MCP uses function calling
-                        under the hood.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                        <span>Does MCP work with any AI model?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Yes. MCP is model-agnostic by design. It works with GPT, Claude, Gemini, Llama, Mistral, and any model
-                        that supports tool use. The protocol sits at the application layer, so switching models doesn't require
-                        rebuilding your MCP server integrations.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                        <span>Can I build my own MCP server?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>Absolutely. Official SDKs are available in <strong>TypeScript, Python, Java, Kotlin, C#,</strong> and
-                        <strong>Swift</strong>. You define the tools, resources, and prompts your server exposes, implement the
-                        handlers, and MCP takes care of the protocol communication. A basic MCP server can be built in under 100
-                        lines of code.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                        <span>Is MCP secure? Can the AI do anything it wants?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>MCP includes a <strong>consent &amp; permission model</strong>. The host application controls which
-                        servers the model can connect to, and users must approve tool calls before execution (or configure
-                        auto-approval for trusted servers). Servers define their own permission scopes, and all actions can be logged
-                        for audit trails.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                        <span>How is MCP different from LangChain?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>LangChain is a <strong>framework/library</strong> you import into your application code to orchestrate
-                        LLM workflows. MCP is a <strong>protocol/standard</strong> that defines how AI clients and tool servers
-                        communicate. They operate at different layers: LangChain is an orchestration framework (application code),
-                        MCP is a communication standard (protocol layer). In fact, LangChain can use MCP servers as tool providers.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
-                        <span>What happens if the MCP server goes down?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <p>MCP handles this gracefully. The client detects disconnection and can attempt reconnection. The AI model
-                        will be informed that the tool is unavailable and can adjust its behavior accordingly — falling back to
-                        other tools or informing the user. Servers can also send progress notifications for long-running operations.</p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 

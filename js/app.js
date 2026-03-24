@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initStepAnimations();
     initScenarioAnimations();
     initSmoothScroll();
-    initTemperatureDemo();
     initNavHighlight();
 });
 
@@ -264,57 +263,6 @@ function initSmoothScroll() {
             }
         });
     });
-}
-
-/* ==================
-   Temperature Demo
-   ================== */
-function initTemperatureDemo() {
-    const slider = document.getElementById('temp-slider');
-    const valueDisplay = document.getElementById('temp-value');
-    const explanation = document.getElementById('temp-explanation');
-    if (!slider) return;
-
-    const rawLogits = [3.2, 1.8, 1.2, 0.6, 0.1];
-    const words = ['"work"', '"function"', '"learn"', '"think"', '"dream"'];
-
-    function softmax(logits, temperature) {
-        const scaled = logits.map(l => l / temperature);
-        const maxVal = Math.max(...scaled);
-        const exps = scaled.map(s => Math.exp(s - maxVal));
-        const sum = exps.reduce((a, b) => a + b, 0);
-        return exps.map(e => e / sum);
-    }
-
-    function update() {
-        const temp = parseFloat(slider.value);
-        valueDisplay.textContent = temp.toFixed(1);
-
-        const probs = softmax(rawLogits, temp);
-        for (let i = 0; i < 5; i++) {
-            const bar = document.getElementById('tb' + i);
-            const pct = document.getElementById('tp' + i);
-            if (bar && pct) {
-                const p = Math.round(probs[i] * 100);
-                bar.style.width = p + '%';
-                pct.textContent = p + '%';
-            }
-        }
-
-        if (temp < 0.5) {
-            explanation.innerHTML = 'At <strong>temperature ' + temp.toFixed(1) +
-                '</strong>, the distribution is very sharp. The model is highly <strong>deterministic</strong> — it almost always picks the top prediction "work". Good for factual tasks.';
-        } else if (temp <= 1.2) {
-            explanation.innerHTML = 'At <strong>temperature ' + temp.toFixed(1) +
-                '</strong>, the model uses a balanced distribution. There\'s a clear preference for likely tokens but some diversity remains. This is the <strong>default behavior</strong>.';
-        } else {
-            explanation.innerHTML = 'At <strong>temperature ' + temp.toFixed(1) +
-                '</strong>, the distribution is flattened. Less likely tokens get a meaningful chance. The model becomes more <strong>creative and unpredictable</strong> — good for brainstorming.';
-        }
-    }
-
-    slider.addEventListener('input', update);
-    update();
 }
 
 /* ==================
