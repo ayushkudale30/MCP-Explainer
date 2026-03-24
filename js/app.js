@@ -51,9 +51,9 @@ function initParticleCanvas() {
             this.vx = (Math.random() - 0.5) * 0.6;
             this.vy = (Math.random() - 0.5) * 0.6;
             this.radius = Math.random() * 2 + 1;
-            this.baseAlpha = Math.random() * 0.5 + 0.2;
+            this.baseAlpha = Math.random() * 0.35 + 0.1;
             this.alpha = this.baseAlpha;
-            const colors = ['99,102,241', '139,92,246', '6,182,212', '245,158,11'];
+            const colors = ['99,102,241', '139,92,246', '14,165,233', '196,181,253'];
             this.color = colors[Math.floor(Math.random() * colors.length)];
         }
         update() {
@@ -179,7 +179,7 @@ function initAttentionDemo() {
                 t.style.transform = `scale(${0.9 + w * 0.3})`;
                 t.style.boxShadow = j === idx
                     ? `0 0 ${w * 20}px rgba(245, 158, 11, ${w})`
-                    : `0 0 ${w * 15}px rgba(6, 182, 212, ${w * 0.7})`;
+                    : `0 0 ${w * 15}px rgba(99, 102, 241, ${w * 0.7})`;
             });
         });
 
