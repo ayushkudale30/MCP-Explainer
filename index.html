@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP & Transformer Explainer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <span class="logo-icon">&#9672;</span> MCP Explainer
+            </a>
+            <div class="nav-links">
+                <a href="#transformers">Transformers</a>
+                <a href="#mcp-intro">What is MCP</a>
+                <a href="#how-mcp-works">How It Works</a>
+                <a href="#mcp-transformers">MCP + Transformers</a>
+                <a href="#example">Example</a>
+                <a href="#ecosystem">Ecosystem</a>
+                <a href="#getting-started">Get Started</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+            <div class="hero-badge animate-in">Interactive Visual Guide</div>
+            <h1 class="animate-in delay-1">
+                Understanding<br>
+                <span class="gradient-text">Model Context Protocol</span><br>
+                <span class="text-muted-hero">&amp; Transformers</span>
+            </h1>
+            <p class="hero-subtitle animate-in delay-2">
+                A visual, interactive explainer on how Transformers power modern AI
+                and how MCP connects them to the real world.
+            </p>
+            <div class="hero-actions animate-in delay-3">
+                <a href="#transformers" class="btn btn-primary">
+                    Start Exploring
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                </a>
+                <a href="#mcp-intro" class="btn btn-outline">Jump to MCP</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- Section: Transformers -->
+    <section id="transformers" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Part 1</span>
+                <h2>What is a <span class="gradient-text">Transformer</span>?</h2>
+                <p class="section-subtitle">The neural network architecture that changed everything</p>
+            </div>
+
+            <div class="content-grid reveal">
+                <div class="content-text">
+                    <p class="lead">
+                        A <strong>Transformer</strong> is a neural network architecture introduced in the landmark paper
+                        <em>"Attention is All You Need"</em> (2017). It has become the foundation of modern AI, powering
+                        models like <span class="highlight">GPT</span>, <span class="highlight">Llama</span>,
+                        and <span class="highlight">Gemini</span>.
+                    </p>
+                    <p>
+                        At its core, a text-generative Transformer performs <strong>next-token prediction</strong>:
+                        given a sequence of text, it predicts the most probable next word (or sub-word). The key innovation
+                        is the <strong>self-attention mechanism</strong>, which lets the model weigh the relevance of every
+                        word in the input against every other word simultaneously.
+                    </p>
+                    <div class="info-card">
+                        <div class="info-icon">&#128161;</div>
+                        <div>
+                            <strong>Why does it matter?</strong>
+                            <p>Before Transformers, models processed text sequentially (word by word). Transformers process
+                            the entire sequence at once, capturing long-range dependencies far more effectively.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-visual">
+                    <div class="transformer-mini-diagram">
+                        <div class="tm-block tm-input" data-tooltip="Raw text input from the user">
+                            <span class="tm-label">Input Text</span>
+                            <span class="tm-detail">"How does AI work?"</span>
+                        </div>
+                        <div class="tm-arrow"><div class="arrow-line"></div><div class="arrow-dot"></div></div>
+                        <div class="tm-block tm-embed" data-tooltip="Converts words to numerical vectors the model can process">
+                            <span class="tm-label">Embedding</span>
+                            <span class="tm-detail">Tokens &rarr; Vectors</span>
+                        </div>
+                        <div class="tm-arrow"><div class="arrow-line"></div><div class="arrow-dot"></div></div>
+                        <div class="tm-block tm-attention" data-tooltip="Self-attention lets each word look at every other word to understand context">
+                            <span class="tm-label">Self-Attention</span>
+                            <span class="tm-detail">Context &amp; Relationships</span>
+                        </div>
+                        <div class="tm-arrow"><div class="arrow-line"></div><div class="arrow-dot"></div></div>
+                        <div class="tm-block tm-mlp" data-tooltip="Feed-forward network that refines each token's representation independently">
+                            <span class="tm-label">MLP Layer</span>
+                            <span class="tm-detail">Refine Representations</span>
+                        </div>
+                        <div class="tm-arrow"><div class="arrow-line"></div><div class="arrow-dot"></div></div>
+                        <div class="tm-block tm-output" data-tooltip="Softmax converts final values into a probability distribution over the vocabulary">
+                            <span class="tm-label">Output</span>
+                            <span class="tm-detail">Next Token Prediction</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before vs After -->
+            <div class="before-after reveal">
+                <h3>Before vs After Transformers</h3>
+                <div class="ba-grid">
+                    <div class="ba-card ba-before">
+                        <div class="ba-badge bad">Before (RNNs / LSTMs)</div>
+                        <ul>
+                            <li><span class="ba-x">&#10007;</span> Processed words <strong>one at a time</strong>, sequentially</li>
+                            <li><span class="ba-x">&#10007;</span> Struggled with long sentences — early words were "forgotten"</li>
+                            <li><span class="ba-x">&#10007;</span> Slow to train — no parallelization possible</li>
+                            <li><span class="ba-x">&#10007;</span> Vanishing gradient problem in deep networks</li>
+                            <li><span class="ba-x">&#10007;</span> Limited to ~100 token context in practice</li>
+                        </ul>
+                    </div>
+                    <div class="ba-card ba-after">
+                        <div class="ba-badge good">After (Transformers)</div>
+                        <ul>
+                            <li><span class="ba-check">&#10003;</span> Processes <strong>entire sequence at once</strong> via self-attention</li>
+                            <li><span class="ba-check">&#10003;</span> Captures long-range dependencies across thousands of tokens</li>
+                            <li><span class="ba-check">&#10003;</span> Highly parallelizable — trains on GPUs/TPUs efficiently</li>
+                            <li><span class="ba-check">&#10003;</span> Residual connections prevent vanishing gradients</li>
+                            <li><span class="ba-check">&#10003;</span> Scales to 128K+ token context windows (GPT-4, Claude)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Famous Models -->
+            <div class="famous-models reveal">
+                <h3>Transformer Models You Already Know</h3>
+                <p class="section-subtitle" style="margin-bottom:2rem">All of these are built on the Transformer architecture</p>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <div class="model-logo" style="background: linear-gradient(135deg, #10a37f, #1a7f5a)">GPT</div>
+                        <h4>GPT-4 / GPT-4o</h4>
+                        <span class="model-maker">OpenAI</span>
+                        <p>The model behind ChatGPT. Decoder-only Transformer with ~1.7T parameters (estimated). Powers conversational AI, coding, and reasoning tasks.</p>
+                        <div class="model-stats">
+                            <span>128K context</span><span>Multimodal</span>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-logo" style="background: linear-gradient(135deg, #d97706, #b45309)">Claude</div>
+                        <h4>Claude 3.5 / Claude 4</h4>
+                        <span class="model-maker">Anthropic</span>
+                        <p>Built with Constitutional AI principles. Known for long-context understanding, safety, and the creators of MCP (Model Context Protocol).</p>
+                        <div class="model-stats">
+                            <span>200K context</span><span>MCP Native</span>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-logo" style="background: linear-gradient(135deg, #4285f4, #34a853)">Gemini</div>
+                        <h4>Gemini 2.0</h4>
+                        <span class="model-maker">Google DeepMind</span>
+                        <p>Natively multimodal — processes text, images, audio, and video. Integrated across Google products (Search, Workspace, Android).</p>
+                        <div class="model-stats">
+                            <span>1M context</span><span>Multimodal</span>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <div class="model-logo" style="background: linear-gradient(135deg, #ff6b6b, #e05252)">Llama</div>
+                        <h4>Llama 3 / 4</h4>
+                        <span class="model-maker">Meta</span>
+                        <p>Open-source Transformer model family. Can be self-hosted and fine-tuned. Powers many custom enterprise AI deployments.</p>
+                        <div class="model-stats">
+                            <span>128K context</span><span>Open Source</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QKV Analogy -->
+            <div class="qkv-section reveal">
+                <h3>Understanding Self-Attention: The Web Search Analogy</h3>
+                <p class="section-subtitle" style="margin-bottom:2rem">How Query, Key, and Value vectors work together</p>
+                <div class="qkv-grid">
+                    <div class="qkv-card qkv-query">
+                        <div class="qkv-letter">Q</div>
+                        <h4>Query</h4>
+                        <p class="qkv-analogy-text">Like the <strong>search text</strong> you type in Google</p>
+                        <p>"This is the token I want to find more information about."</p>
+                    </div>
+                    <div class="qkv-card qkv-key">
+                        <div class="qkv-letter">K</div>
+                        <h4>Key</h4>
+                        <p class="qkv-analogy-text">Like the <strong>title of each search result</strong></p>
+                        <p>"These are the candidate tokens that the query can attend to."</p>
+                    </div>
+                    <div class="qkv-card qkv-value">
+                        <div class="qkv-letter">V</div>
+                        <h4>Value</h4>
+                        <p class="qkv-analogy-text">Like the <strong>actual page content</strong> of top results</p>
+                        <p>"Once we match Query to Key, we retrieve the actual content (Value)."</p>
+                    </div>
+                </div>
+                <div class="qkv-formula">
+                    <span class="formula-label">Attention Formula:</span>
+                    <code>Attention(Q, K, V) = softmax( Q &middot; K<sup>T</sup> / &radic;d<sub>k</sub> ) &middot; V</code>
+                </div>
+                <div class="qkv-steps">
+                    <div class="qkv-step-item">
+                        <span class="qkv-step-num">1</span>
+                        <span>Compute dot product of Q and K to get <strong>attention scores</strong></span>
+                    </div>
+                    <div class="qkv-step-item">
+                        <span class="qkv-step-num">2</span>
+                        <span>Scale by &radic;d<sub>k</sub> to prevent exploding gradients, apply <strong>mask</strong> for future tokens</span>
+                    </div>
+                    <div class="qkv-step-item">
+                        <span class="qkv-step-num">3</span>
+                        <span>Apply <strong>softmax</strong> to convert scores into probabilities (each row sums to 1)</span>
+                    </div>
+                    <div class="qkv-step-item">
+                        <span class="qkv-step-num">4</span>
+                        <span>Multiply by V to get the <strong>weighted combination</strong> of value vectors</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Temperature Interactive -->
+            <div class="temperature-section reveal">
+                <h3>Temperature: Controlling Creativity</h3>
+                <p class="section-subtitle" style="margin-bottom:2rem">The temperature parameter controls randomness in output generation</p>
+                <div class="temp-demo" id="temp-demo">
+                    <div class="temp-slider-wrap">
+                        <label for="temp-slider">Temperature: <span id="temp-value">1.0</span></label>
+                        <input type="range" id="temp-slider" min="0.1" max="2.0" step="0.1" value="1.0">
+                        <div class="temp-labels">
+                            <span>0.1 (Deterministic)</span>
+                            <span>1.0 (Balanced)</span>
+                            <span>2.0 (Creative)</span>
+                        </div>
+                    </div>
+                    <div class="temp-bars" id="temp-bars">
+                        <div class="temp-bar-item"><span class="temp-word">"work"</span><div class="temp-track"><div class="temp-fill" id="tb0"></div></div><span class="temp-pct" id="tp0">62%</span></div>
+                        <div class="temp-bar-item"><span class="temp-word">"function"</span><div class="temp-track"><div class="temp-fill" id="tb1"></div></div><span class="temp-pct" id="tp1">18%</span></div>
+                        <div class="temp-bar-item"><span class="temp-word">"learn"</span><div class="temp-track"><div class="temp-fill" id="tb2"></div></div><span class="temp-pct" id="tp2">11%</span></div>
+                        <div class="temp-bar-item"><span class="temp-word">"think"</span><div class="temp-track"><div class="temp-fill" id="tb3"></div></div><span class="temp-pct" id="tp3">6%</span></div>
+                        <div class="temp-bar-item"><span class="temp-word">"dream"</span><div class="temp-track"><div class="temp-fill" id="tb4"></div></div><span class="temp-pct" id="tp4">3%</span></div>
+                    </div>
+                    <div class="temp-explanation" id="temp-explanation">
+                        At <strong>temperature 1.0</strong>, the model uses the raw probability distribution as-is.
+                        This produces a balanced mix of likely and creative outputs.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transformer Architecture Detail -->
+            <div class="arch-detail reveal">
+                <h3>Transformer Architecture — Key Components</h3>
+                <div class="arch-cards">
+                    <div class="arch-card" id="arch-embedding">
+                        <div class="arch-card-icon">
+                            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="4" y="4" width="12" height="12" rx="2" fill="#ff6b6b" opacity="0.8"/><rect x="20" y="4" width="12" height="12" rx="2" fill="#c084fc" opacity="0.6"/><rect x="36" y="4" width="8" height="12" rx="2" fill="#d8b4fe" opacity="0.4"/><rect x="4" y="20" width="40" height="6" rx="3" fill="url(#grad1)"/><rect x="4" y="30" width="40" height="6" rx="3" fill="url(#grad1)" opacity="0.7"/><rect x="4" y="40" width="40" height="6" rx="3" fill="url(#grad1)" opacity="0.4"/><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#ff6b6b"/><stop offset="100%" style="stop-color:#34d399"/></linearGradient></defs></svg>
+                        </div>
+                        <h4>1. Embedding</h4>
+                        <p>Text is split into <strong>tokens</strong> (words or sub-words), each mapped to a high-dimensional vector. Positional encoding is added so the model knows word order.</p>
+                        <div class="arch-flow">
+                            <span class="flow-step">Tokenize</span>
+                            <span class="flow-arrow">&rarr;</span>
+                            <span class="flow-step">Embed</span>
+                            <span class="flow-arrow">&rarr;</span>
+                            <span class="flow-step">+ Position</span>
+                            <span class="flow-arrow">&rarr;</span>
+                            <span class="flow-step active">Vector</span>
+                        </div>
+                    </div>
+                    <div class="arch-card" id="arch-attention">
+                        <div class="arch-card-icon">
+                            <svg viewBox="0 0 48 48" width="40" height="40"><circle cx="12" cy="24" r="6" fill="#fbbf24" opacity="0.8"/><circle cx="24" cy="12" r="6" fill="#ff6b6b" opacity="0.8"/><circle cx="36" cy="24" r="6" fill="#34d399" opacity="0.8"/><circle cx="24" cy="36" r="6" fill="#38bdf8" opacity="0.8"/><line x1="12" y1="24" x2="24" y2="12" stroke="#fff" stroke-width="1" opacity="0.4"/><line x1="24" y1="12" x2="36" y2="24" stroke="#fff" stroke-width="1" opacity="0.4"/><line x1="36" y1="24" x2="24" y2="36" stroke="#fff" stroke-width="1" opacity="0.4"/><line x1="24" y1="36" x2="12" y2="24" stroke="#fff" stroke-width="1" opacity="0.4"/><line x1="12" y1="24" x2="36" y2="24" stroke="#fff" stroke-width="1" opacity="0.3"/><line x1="24" y1="12" x2="24" y2="36" stroke="#fff" stroke-width="1" opacity="0.3"/></svg>
+                        </div>
+                        <h4>2. Self-Attention</h4>
+                        <p>Each token computes <strong>Query</strong>, <strong>Key</strong>, and <strong>Value</strong> vectors. Attention scores determine how much each word should "attend to" every other word.</p>
+                        <div class="attention-demo" id="attention-demo">
+                            <div class="attn-tokens">
+                                <span class="attn-token" data-idx="0">The</span>
+                                <span class="attn-token" data-idx="1">cat</span>
+                                <span class="attn-token" data-idx="2">sat</span>
+                                <span class="attn-token" data-idx="3">on</span>
+                                <span class="attn-token" data-idx="4">the</span>
+                                <span class="attn-token" data-idx="5">mat</span>
+                            </div>
+                            <div class="attn-hint">Hover over a token to see attention weights</div>
+                            <svg class="attn-lines" id="attn-lines"></svg>
+                        </div>
+                    </div>
+                    <div class="arch-card" id="arch-mlp">
+                        <div class="arch-card-icon">
+                            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="2" y="18" width="10" height="12" rx="2" fill="#ff6b6b"/><rect x="19" y="6" width="10" height="36" rx="2" fill="#c084fc"/><rect x="36" y="18" width="10" height="12" rx="2" fill="#ff6b6b"/><line x1="12" y1="24" x2="19" y2="12" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="12" y1="24" x2="19" y2="24" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="12" y1="24" x2="19" y2="36" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="29" y1="12" x2="36" y2="24" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="29" y1="24" x2="36" y2="24" stroke="#fff" stroke-width="1" opacity="0.5"/><line x1="29" y1="36" x2="36" y2="24" stroke="#fff" stroke-width="1" opacity="0.5"/></svg>
+                        </div>
+                        <h4>3. MLP Layer</h4>
+                        <p>A feed-forward network that processes each token independently: expands dimensionality (768 &rarr; 3072), applies activation (GELU), then compresses back (3072 &rarr; 768).</p>
+                        <div class="mlp-visual">
+                            <div class="mlp-bar" style="--w: 30%"><span>768</span></div>
+                            <div class="mlp-arrow">&rarr;</div>
+                            <div class="mlp-bar expanded" style="--w: 100%"><span>3072</span></div>
+                            <div class="mlp-arrow">&rarr;</div>
+                            <div class="mlp-bar" style="--w: 30%"><span>768</span></div>
+                        </div>
+                    </div>
+                    <div class="arch-card" id="arch-output">
+                        <div class="arch-card-icon">
+                            <svg viewBox="0 0 48 48" width="40" height="40"><rect x="4" y="6" width="40" height="36" rx="6" fill="none" stroke="#34d399" stroke-width="2"/><rect x="8" y="30" width="6" height="8" rx="1" fill="#34d399" opacity="0.3"/><rect x="16" y="22" width="6" height="16" rx="1" fill="#34d399" opacity="0.5"/><rect x="24" y="12" width="6" height="26" rx="1" fill="#34d399" opacity="0.8"/><rect x="32" y="26" width="6" height="12" rx="1" fill="#34d399" opacity="0.4"/></svg>
+                        </div>
+                        <h4>4. Output Probabilities</h4>
+                        <p>The final layer projects representations into vocabulary space. A <strong>softmax</strong> function converts logits into a probability distribution. The most likely token becomes the next word.</p>
+                        <div class="prob-bars">
+                            <div class="prob-bar-item"><span class="prob-label">"work"</span><div class="prob-track"><div class="prob-fill" style="--prob: 62%"></div></div><span class="prob-val">62%</span></div>
+                            <div class="prob-bar-item"><span class="prob-label">"function"</span><div class="prob-track"><div class="prob-fill" style="--prob: 18%"></div></div><span class="prob-val">18%</span></div>
+                            <div class="prob-bar-item"><span class="prob-label">"learn"</span><div class="prob-track"><div class="prob-fill" style="--prob: 11%"></div></div><span class="prob-val">11%</span></div>
+                            <div class="prob-bar-item"><span class="prob-label">"think"</span><div class="prob-track"><div class="prob-fill" style="--prob: 6%"></div></div><span class="prob-val">6%</span></div>
+                            <div class="prob-bar-item"><span class="prob-label">other</span><div class="prob-track"><div class="prob-fill" style="--prob: 3%"></div></div><span class="prob-val">3%</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: What is MCP -->
+    <section id="mcp-intro" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Part 2</span>
+                <h2>What is <span class="gradient-text-cyan">MCP</span>?</h2>
+                <p class="section-subtitle">Model Context Protocol — The universal connector for AI</p>
+            </div>
+
+            <div class="mcp-hero-card reveal">
+                <div class="mcp-hero-icon">
+                    <svg viewBox="0 0 80 80" width="80" height="80">
+                        <circle cx="40" cy="40" r="35" fill="none" stroke="url(#mcpGrad)" stroke-width="2.5" stroke-dasharray="8 4"/>
+                        <circle cx="40" cy="40" r="20" fill="url(#mcpGrad)" opacity="0.15"/>
+                        <circle cx="40" cy="40" r="8" fill="url(#mcpGrad)"/>
+                        <line x1="40" y1="5" x2="40" y2="18" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="40" y1="62" x2="40" y2="75" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="5" y1="40" x2="18" y2="40" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="62" y1="40" x2="75" y2="40" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="13" y1="13" x2="23" y2="23" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <line x1="57" y1="57" x2="67" y2="67" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <line x1="67" y1="13" x2="57" y2="23" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <line x1="13" y1="67" x2="23" y2="57" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <defs><linearGradient id="mcpGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#34d399"/><stop offset="100%" style="stop-color:#ff6b6b"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="mcp-hero-text">
+                    <blockquote>
+                        <strong>Model Context Protocol (MCP)</strong> is an open standard that allows AI models to
+                        securely connect with external tools, data sources, and workflows — through a single,
+                        unified protocol.
+                    </blockquote>
+                    <p>Think of MCP as <strong>USB-C for AI</strong>. Just as USB-C provides one universal port to
+                    connect any device, MCP provides one universal protocol to connect any AI model to any external
+                    system — databases, APIs, file systems, enterprise tools, and more.</p>
+                </div>
+            </div>
+
+            <!-- MCP Origin -->
+            <div class="mcp-origin reveal">
+                <div class="origin-timeline">
+                    <div class="origin-item">
+                        <div class="origin-date">Nov 2024</div>
+                        <div class="origin-content">
+                            <h4>MCP Launched by Anthropic</h4>
+                            <p>Anthropic (the company behind Claude) open-sourced MCP as a universal, open standard.
+                            Built on <strong>JSON-RPC 2.0</strong>, it provides a language-agnostic protocol
+                            for AI-to-tool communication.</p>
+                        </div>
+                    </div>
+                    <div class="origin-item">
+                        <div class="origin-date">Mar 2025</div>
+                        <div class="origin-content">
+                            <h4>Rapid Industry Adoption</h4>
+                            <p>Major players adopted MCP: <strong>OpenAI</strong> added MCP support to ChatGPT &amp; Agents SDK,
+                            <strong>Google DeepMind</strong> integrated it into Gemini, <strong>Microsoft</strong> added it to
+                            Copilot Studio, and <strong>Cursor / VS Code</strong> made it native.</p>
+                        </div>
+                    </div>
+                    <div class="origin-item">
+                        <div class="origin-date">2025+</div>
+                        <div class="origin-content">
+                            <h4>Ecosystem Explosion</h4>
+                            <p>Thousands of MCP servers now exist for databases, cloud services, dev tools, enterprise
+                            systems, and more. MCP is becoming the de facto standard for agentic AI integration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transport Types -->
+            <div class="transport-section reveal">
+                <h3>MCP Transport Mechanisms</h3>
+                <p class="section-subtitle" style="margin-bottom:2rem">How MCP clients and servers communicate</p>
+                <div class="transport-grid">
+                    <div class="transport-card">
+                        <div class="transport-icon">&#128187;</div>
+                        <h4>stdio (Standard I/O)</h4>
+                        <div class="transport-tag">Local</div>
+                        <p>Communication through standard input/output streams. Ideal for <strong>local integrations</strong>
+                        where the MCP server runs as a subprocess on the same machine as the client.</p>
+                        <div class="transport-use">
+                            <strong>Use when:</strong> Running MCP servers locally (e.g., in Cursor, VS Code, CLI tools)
+                        </div>
+                    </div>
+                    <div class="transport-card">
+                        <div class="transport-icon">&#127760;</div>
+                        <h4>Streamable HTTP</h4>
+                        <div class="transport-tag">Remote</div>
+                        <p>HTTP-based transport with Server-Sent Events (SSE) for streaming. Enables <strong>remote
+                        MCP servers</strong> accessible over the network.</p>
+                        <div class="transport-use">
+                            <strong>Use when:</strong> Connecting to cloud-hosted or shared MCP servers across a team
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="usb-analogy reveal">
+                <h3>The USB-C Analogy</h3>
+                <div class="analogy-grid">
+                    <div class="analogy-side">
+                        <div class="analogy-header">
+                            <span class="analogy-emoji">&#128268;</span>
+                            <h4>Without MCP</h4>
+                            <span class="analogy-tag bad">Custom Integration</span>
+                        </div>
+                        <div class="analogy-diagram">
+                            <div class="analogy-center-node bad-node">AI Model</div>
+                            <div class="analogy-connections messy">
+                                <div class="conn-line" style="--angle: -60deg; --len: 90px"><span>Custom API #1</span></div>
+                                <div class="conn-line" style="--angle: -20deg; --len: 100px"><span>Custom API #2</span></div>
+                                <div class="conn-line" style="--angle: 20deg; --len: 80px"><span>Custom API #3</span></div>
+                                <div class="conn-line" style="--angle: 60deg; --len: 95px"><span>Custom API #4</span></div>
+                            </div>
+                        </div>
+                        <p>Every tool needs its own custom integration. Fragile, expensive, hard to maintain.</p>
+                    </div>
+                    <div class="analogy-divider">
+                        <span>VS</span>
+                    </div>
+                    <div class="analogy-side">
+                        <div class="analogy-header">
+                            <span class="analogy-emoji">&#9889;</span>
+                            <h4>With MCP</h4>
+                            <span class="analogy-tag good">Universal Protocol</span>
+                        </div>
+                        <div class="analogy-diagram">
+                            <div class="analogy-center-node good-node">AI Model</div>
+                            <div class="analogy-connections clean">
+                                <div class="conn-line unified" style="--angle: -60deg; --len: 90px"><span>Database</span></div>
+                                <div class="conn-line unified" style="--angle: -20deg; --len: 100px"><span>APIs</span></div>
+                                <div class="conn-line unified" style="--angle: 20deg; --len: 80px"><span>Files</span></div>
+                                <div class="conn-line unified" style="--angle: 60deg; --len: 95px"><span>Tools</span></div>
+                            </div>
+                            <div class="mcp-ring-label">MCP</div>
+                        </div>
+                        <p>One protocol connects to everything. Standardized, scalable, plug-and-play.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="why-mcp reveal">
+                <h3>Why Does MCP Exist?</h3>
+                <div class="why-cards">
+                    <div class="why-card">
+                        <div class="why-num">01</div>
+                        <h4>AI Models Are Isolated</h4>
+                        <p>Transformers are powerful reasoners, but they can only work with the data inside their context window. They can't natively access databases, APIs, or live systems.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-num">02</div>
+                        <h4>Custom Integrations Don't Scale</h4>
+                        <p>Building a separate connector for every tool (Jira, Slack, GitHub, databases...) creates massive maintenance overhead and fragmentation.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-num">03</div>
+                        <h4>Security &amp; Control Matter</h4>
+                        <p>MCP provides a standardized way to control what data the AI can access, with built-in permission models and audit trails.</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="why-num">04</div>
+                        <h4>Agents Need Actions</h4>
+                        <p>To move from chatbots to true AI agents, models need the ability to take real actions in real systems — not just generate text.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: How MCP Works -->
+    <section id="how-mcp-works" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Part 3</span>
+                <h2>How <span class="gradient-text-cyan">MCP</span> Works</h2>
+                <p class="section-subtitle">A step-by-step walkthrough of the protocol in action</p>
+            </div>
+
+            <!-- MCP Architecture Diagram -->
+            <div class="mcp-architecture reveal">
+                <div class="mcp-arch-title">MCP Architecture Overview</div>
+                <div class="mcp-arch-diagram">
+                    <div class="mcp-arch-col">
+                        <div class="mcp-arch-label">Host Application</div>
+                        <div class="mcp-arch-box host-box">
+                            <div class="mcp-arch-inner">
+                                <div class="mcp-arch-item ai-model-box">AI Model<br><small>(LLM / Transformer)</small></div>
+                                <div class="mcp-arch-item client-box">MCP Client</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mcp-arch-connector">
+                        <div class="connector-line">
+                            <div class="connector-pulse"></div>
+                        </div>
+                        <span class="connector-label">MCP Protocol<br><small>JSON-RPC 2.0</small></span>
+                        <div class="connector-line">
+                            <div class="connector-pulse delay"></div>
+                        </div>
+                    </div>
+                    <div class="mcp-arch-col">
+                        <div class="mcp-arch-label">MCP Servers</div>
+                        <div class="mcp-arch-box server-box">
+                            <div class="mcp-arch-item server-item s1">
+                                <span class="server-icon">&#128451;</span> Database Server
+                            </div>
+                            <div class="mcp-arch-item server-item s2">
+                                <span class="server-icon">&#128194;</span> File System Server
+                            </div>
+                            <div class="mcp-arch-item server-item s3">
+                                <span class="server-icon">&#127760;</span> API Server
+                            </div>
+                            <div class="mcp-arch-item server-item s4">
+                                <span class="server-icon">&#128295;</span> Custom Tools
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Steps -->
+            <div class="steps-timeline reveal">
+                <div class="step-item" data-step="1">
+                    <div class="step-number"><span>1</span></div>
+                    <div class="step-content">
+                        <h4>Connection Layer</h4>
+                        <p>The MCP client (inside the host application) discovers and connects to available MCP servers.
+                        Each server exposes its capabilities — tools, resources, and prompts — through a standardized handshake.</p>
+                        <div class="step-code">
+                            <code>Client &rarr; Server: <span class="code-method">initialize</span>({ capabilities, protocolVersion })</code><br>
+                            <code>Server &rarr; Client: <span class="code-response">{ capabilities, serverInfo }</span></code>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-item" data-step="2">
+                    <div class="step-number"><span>2</span></div>
+                    <div class="step-content">
+                        <h4>Context Sharing</h4>
+                        <p>The server provides structured context — data schemas, available tools, and resource descriptions —
+                        that gets injected into the AI model's context window. The model now "knows" what tools it can use.</p>
+                        <div class="step-visual">
+                            <div class="context-flow">
+                                <div class="ctx-item"><span class="ctx-type">Tools</span> query_database, read_file, call_api</div>
+                                <div class="ctx-item"><span class="ctx-type">Resources</span> user_data, config, logs</div>
+                                <div class="ctx-item"><span class="ctx-type">Prompts</span> analyze_defect, summarize_report</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-number"><span>3</span></div>
+                    <div class="step-content">
+                        <h4>Tool Execution</h4>
+                        <p>When the AI model decides it needs external data or must take an action, it issues a tool call through MCP.
+                        The server executes the request and returns results — all through the same standardized protocol.</p>
+                        <div class="step-code">
+                            <code>Model &rarr; MCP: <span class="code-method">tools/call</span>({ name: "query_database", args: { sql: "SELECT..." } })</code><br>
+                            <code>MCP &rarr; Model: <span class="code-response">{ results: [{ id: 1, status: "active" }] }</span></code>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-item" data-step="4">
+                    <div class="step-number"><span>4</span></div>
+                    <div class="step-content">
+                        <h4>Feedback Loop</h4>
+                        <p>Results flow back into the model's context. The Transformer reasons over the new information
+                        and can make further tool calls, chain actions together, or generate a final response.
+                        This creates an <strong>agentic loop</strong>.</p>
+                        <div class="feedback-loop-visual">
+                            <div class="loop-node ln1">User Query</div>
+                            <div class="loop-arrow la1">&rarr;</div>
+                            <div class="loop-node ln2">AI Reasons</div>
+                            <div class="loop-arrow la2">&rarr;</div>
+                            <div class="loop-node ln3">MCP Call</div>
+                            <div class="loop-arrow la3">&rarr;</div>
+                            <div class="loop-node ln4">Get Results</div>
+                            <div class="loop-arrow la4">&#8635;</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mcp-primitives reveal">
+                <h3>MCP Core Primitives</h3>
+                <div class="primitives-grid">
+                    <div class="primitive-card">
+                        <div class="prim-icon">&#128295;</div>
+                        <h4>Tools</h4>
+                        <p>Functions the model can call to perform actions (query DB, send email, run code). Model-controlled — the AI decides when to use them.</p>
+                    </div>
+                    <div class="primitive-card">
+                        <div class="prim-icon">&#128230;</div>
+                        <h4>Resources</h4>
+                        <p>Data sources the model can read (files, database records, API responses). Application-controlled — the host decides what to expose.</p>
+                    </div>
+                    <div class="primitive-card">
+                        <div class="prim-icon">&#128172;</div>
+                        <h4>Prompts</h4>
+                        <p>Pre-built templates that guide the model's behavior for specific tasks. User-controlled — selected by the end user.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: MCP + Transformers -->
+    <section id="mcp-transformers" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Part 4</span>
+                <h2><span class="gradient-text">Transformers</span> + <span class="gradient-text-cyan">MCP</span></h2>
+                <p class="section-subtitle">How MCP turns Transformers from thinkers into doers</p>
+            </div>
+
+            <div class="synergy-visual reveal">
+                <div class="synergy-diagram">
+                    <div class="synergy-side brain-side">
+                        <div class="synergy-icon-wrap">
+                            <svg viewBox="0 0 64 64" width="64" height="64">
+                                <ellipse cx="32" cy="30" rx="22" ry="24" fill="none" stroke="#ff6b6b" stroke-width="2"/>
+                                <path d="M20 20 Q32 10 44 20" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.6"/>
+                                <path d="M16 30 Q32 22 48 30" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.5"/>
+                                <path d="M18 40 Q32 34 46 40" fill="none" stroke="#c084fc" stroke-width="1.5" opacity="0.4"/>
+                                <circle cx="32" cy="30" r="4" fill="#ff6b6b"/>
+                            </svg>
+                        </div>
+                        <h4>Transformer</h4>
+                        <span class="synergy-role">The Brain</span>
+                        <ul>
+                            <li>Language understanding</li>
+                            <li>Reasoning &amp; planning</li>
+                            <li>Token prediction</li>
+                            <li>Pattern recognition</li>
+                        </ul>
+                    </div>
+                    <div class="synergy-bridge">
+                        <div class="bridge-line">
+                            <div class="bridge-pulse"></div>
+                        </div>
+                        <div class="bridge-label">MCP Protocol</div>
+                        <div class="bridge-line">
+                            <div class="bridge-pulse reverse"></div>
+                        </div>
+                    </div>
+                    <div class="synergy-side world-side">
+                        <div class="synergy-icon-wrap">
+                            <svg viewBox="0 0 64 64" width="64" height="64">
+                                <circle cx="32" cy="32" r="26" fill="none" stroke="#34d399" stroke-width="2"/>
+                                <ellipse cx="32" cy="32" rx="14" ry="26" fill="none" stroke="#34d399" stroke-width="1" opacity="0.5"/>
+                                <line x1="6" y1="22" x2="58" y2="22" stroke="#34d399" stroke-width="1" opacity="0.4"/>
+                                <line x1="6" y1="42" x2="58" y2="42" stroke="#34d399" stroke-width="1" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <h4>External World</h4>
+                        <span class="synergy-role">The Environment</span>
+                        <ul>
+                            <li>Databases &amp; APIs</li>
+                            <li>File systems</li>
+                            <li>Enterprise tools</li>
+                            <li>Live data streams</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="synergy-explanation reveal">
+                <div class="synergy-point">
+                    <div class="sp-num">1</div>
+                    <div>
+                        <h4>Transformers Need External Context</h4>
+                        <p>Transformers process tokens and embeddings, but they don't inherently know about external systems.
+                        Their knowledge is frozen at training time. MCP gives them <strong>live, real-time access</strong> to the outside world.</p>
+                    </div>
+                </div>
+                <div class="synergy-point">
+                    <div class="sp-num">2</div>
+                    <div>
+                        <h4>MCP Feeds Structured Data into the Context Window</h4>
+                        <p>When a Transformer needs information, MCP fetches it from external sources and injects it as structured tokens
+                        into the model's input. The attention mechanism then processes this <strong>live data alongside the original prompt</strong>.</p>
+                    </div>
+                </div>
+                <div class="synergy-point">
+                    <div class="sp-num">3</div>
+                    <div>
+                        <h4>The Result: AI Agents</h4>
+                        <p>By combining the Transformer's reasoning with MCP's tool access, we get an <strong>AI Agent</strong> —
+                        a system that can not only "think" but also "act" in real systems. It can read files, query databases,
+                        call APIs, and chain actions together autonomously.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analogy-banner reveal">
+                <div class="analogy-banner-icon">&#129504;</div>
+                <div>
+                    <h4>The Analogy</h4>
+                    <p>The <strong>Transformer is the brain</strong> — it reasons, understands language, and makes decisions.
+                    <strong>MCP is the nervous system</strong> — it connects the brain to the body (external tools and data),
+                    allowing it to perceive the world and take action.</p>
+                </div>
+            </div>
+
+            <!-- Combined Flow Diagram -->
+            <div class="combined-flow reveal">
+                <h3>End-to-End Flow: Transformer + MCP</h3>
+                <div class="flow-pipeline" id="flow-pipeline">
+                    <div class="pipe-node pipe-user">
+                        <div class="pipe-icon">&#128100;</div>
+                        <span>User Request</span>
+                    </div>
+                    <div class="pipe-connector"><div class="pipe-pulse"></div></div>
+                    <div class="pipe-node pipe-mcp-in">
+                        <div class="pipe-icon">&#128268;</div>
+                        <span>MCP Client</span>
+                    </div>
+                    <div class="pipe-connector"><div class="pipe-pulse"></div></div>
+                    <div class="pipe-node pipe-tools">
+                        <div class="pipe-icon">&#128295;</div>
+                        <span>Fetch Context &amp; Tools</span>
+                    </div>
+                    <div class="pipe-connector"><div class="pipe-pulse"></div></div>
+                    <div class="pipe-node pipe-transformer">
+                        <div class="pipe-icon">&#129504;</div>
+                        <span>Transformer Reasoning</span>
+                    </div>
+                    <div class="pipe-connector"><div class="pipe-pulse"></div></div>
+                    <div class="pipe-node pipe-action">
+                        <div class="pipe-icon">&#9889;</div>
+                        <span>Execute Actions</span>
+                    </div>
+                    <div class="pipe-connector"><div class="pipe-pulse"></div></div>
+                    <div class="pipe-node pipe-response">
+                        <div class="pipe-icon">&#9989;</div>
+                        <span>Response</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Practical Example -->
+    <section id="example" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Part 5</span>
+                <h2>Practical <span class="gradient-text">Example</span></h2>
+                <p class="section-subtitle">Defect Analysis with MCP-powered AI Agent</p>
+            </div>
+
+            <div class="example-scenario reveal">
+                <div class="scenario-header">
+                    <span class="scenario-badge">Scenario</span>
+                    <h3>Automated Defect Analysis in a Telecom Billing System</h3>
+                    <p>A billing defect is reported. Instead of manual investigation across multiple systems,
+                    an MCP-powered AI agent handles the entire workflow.</p>
+                </div>
+                <div class="scenario-steps">
+                    <div class="scenario-step" data-step="1">
+                        <div class="ss-number">1</div>
+                        <div class="ss-content">
+                            <h4>User Reports Defect</h4>
+                            <p>"Customer 12345 was charged incorrectly for international calls in March."</p>
+                            <div class="ss-tag">Input</div>
+                        </div>
+                    </div>
+                    <div class="scenario-connector"></div>
+                    <div class="scenario-step" data-step="2">
+                        <div class="ss-number">2</div>
+                        <div class="ss-content">
+                            <h4>Agent Fetches CDR Files</h4>
+                            <p>Via MCP, the agent queries the billing database and retrieves Call Detail Records for the customer.</p>
+                            <div class="ss-tag">MCP Tool Call</div>
+                        </div>
+                    </div>
+                    <div class="scenario-connector"></div>
+                    <div class="scenario-step" data-step="3">
+                        <div class="ss-number">3</div>
+                        <div class="ss-content">
+                            <h4>Agent Runs Billing Jobs</h4>
+                            <p>The agent triggers a re-rating job through MCP to reprocess the disputed charges.</p>
+                            <div class="ss-tag">MCP Tool Call</div>
+                        </div>
+                    </div>
+                    <div class="scenario-connector"></div>
+                    <div class="scenario-step" data-step="4">
+                        <div class="ss-number">4</div>
+                        <div class="ss-content">
+                            <h4>Transformer Analyzes Results</h4>
+                            <p>The Transformer compares original vs. re-rated charges, identifies the discrepancy pattern, and pinpoints the root cause.</p>
+                            <div class="ss-tag">Reasoning</div>
+                        </div>
+                    </div>
+                    <div class="scenario-connector"></div>
+                    <div class="scenario-step" data-step="5">
+                        <div class="ss-number">5</div>
+                        <div class="ss-content">
+                            <h4>Agent Generates Report</h4>
+                            <p>A comprehensive defect analysis report is generated with root cause, impacted records, and recommended fix.</p>
+                            <div class="ss-tag">Output</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Benefits -->
+    <section id="benefits" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Summary</span>
+                <h2>Key <span class="gradient-text-cyan">Benefits</span></h2>
+                <p class="section-subtitle">Why MCP + Transformers is the future of enterprise AI</p>
+            </div>
+            <div class="benefits-grid reveal">
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128640;</div>
+                    <h4>Standardization</h4>
+                    <p>One protocol to connect any AI model to any tool. No more custom integrations for every system.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128200;</div>
+                    <h4>Scalability</h4>
+                    <p>Add new tools and data sources by simply deploying new MCP servers. The AI model automatically discovers them.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#9201;</div>
+                    <h4>Real-Time Access</h4>
+                    <p>Models get live data instead of stale training knowledge. Always up-to-date, always relevant.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128274;</div>
+                    <h4>Security</h4>
+                    <p>Built-in permission models, audit trails, and controlled access. Enterprise-grade security by design.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#129302;</div>
+                    <h4>True AI Agents</h4>
+                    <p>MCP transforms chatbots into agents that can reason, plan, and execute multi-step workflows autonomously.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">&#128260;</div>
+                    <h4>Interoperability</h4>
+                    <p>Works across AI providers. Switch from GPT to Claude to Llama without rebuilding your tool integrations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: MCP Ecosystem -->
+    <section id="ecosystem" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Part 6</span>
+                <h2>The MCP <span class="gradient-text-cyan">Ecosystem</span></h2>
+                <p class="section-subtitle">Real clients and servers powering MCP today</p>
+            </div>
+
+            <div class="eco-grid reveal">
+                <div class="eco-column">
+                    <h3 class="eco-col-title">
+                        <span class="eco-dot client-dot"></span> MCP Clients
+                    </h3>
+                    <p class="eco-col-desc">Applications that connect to MCP servers</p>
+                    <div class="eco-list">
+                        <div class="eco-item"><span class="eco-name">Claude Desktop</span><span class="eco-maker">Anthropic</span></div>
+                        <div class="eco-item"><span class="eco-name">Cursor IDE</span><span class="eco-maker">Cursor</span></div>
+                        <div class="eco-item"><span class="eco-name">VS Code (Copilot)</span><span class="eco-maker">Microsoft</span></div>
+                        <div class="eco-item"><span class="eco-name">Windsurf</span><span class="eco-maker">Codeium</span></div>
+                        <div class="eco-item"><span class="eco-name">ChatGPT Desktop</span><span class="eco-maker">OpenAI</span></div>
+                        <div class="eco-item"><span class="eco-name">Copilot Studio</span><span class="eco-maker">Microsoft</span></div>
+                        <div class="eco-item"><span class="eco-name">Amazon Q CLI</span><span class="eco-maker">AWS</span></div>
+                    </div>
+                </div>
+                <div class="eco-column">
+                    <h3 class="eco-col-title">
+                        <span class="eco-dot server-dot"></span> Popular MCP Servers
+                    </h3>
+                    <p class="eco-col-desc">Servers that expose tools &amp; data to AI models</p>
+                    <div class="eco-list">
+                        <div class="eco-item"><span class="eco-name">PostgreSQL / MySQL</span><span class="eco-maker">Database</span></div>
+                        <div class="eco-item"><span class="eco-name">GitHub</span><span class="eco-maker">Code &amp; PRs</span></div>
+                        <div class="eco-item"><span class="eco-name">Slack</span><span class="eco-maker">Messaging</span></div>
+                        <div class="eco-item"><span class="eco-name">Google Drive</span><span class="eco-maker">Files</span></div>
+                        <div class="eco-item"><span class="eco-name">Jira / Linear</span><span class="eco-maker">Project Mgmt</span></div>
+                        <div class="eco-item"><span class="eco-name">Puppeteer / Playwright</span><span class="eco-maker">Browser</span></div>
+                        <div class="eco-item"><span class="eco-name">Filesystem</span><span class="eco-maker">Local Files</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="comparison-section reveal">
+                <h3>MCP vs Other Approaches</h3>
+                <div class="comparison-table-wrap">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th class="highlight-col">MCP</th>
+                                <th>Function Calling</th>
+                                <th>LangChain / LlamaIndex</th>
+                                <th>Custom APIs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Open Standard</td>
+                                <td class="highlight-col"><span class="table-yes">&#10003;</span></td>
+                                <td><span class="table-no">&#10007;</span> Vendor-specific</td>
+                                <td><span class="table-no">&#10007;</span> Framework</td>
+                                <td><span class="table-no">&#10007;</span></td>
+                            </tr>
+                            <tr>
+                                <td>Model Agnostic</td>
+                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Any model</td>
+                                <td><span class="table-no">&#10007;</span> Tied to provider</td>
+                                <td><span class="table-partial">~</span> Abstraction layer</td>
+                                <td><span class="table-yes">&#10003;</span></td>
+                            </tr>
+                            <tr>
+                                <td>Dynamic Discovery</td>
+                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Auto-discover tools</td>
+                                <td><span class="table-no">&#10007;</span> Pre-defined</td>
+                                <td><span class="table-no">&#10007;</span> Coded in app</td>
+                                <td><span class="table-no">&#10007;</span></td>
+                            </tr>
+                            <tr>
+                                <td>Bidirectional</td>
+                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Full duplex</td>
+                                <td><span class="table-partial">~</span> Request/response</td>
+                                <td><span class="table-partial">~</span></td>
+                                <td><span class="table-partial">~</span></td>
+                            </tr>
+                            <tr>
+                                <td>Built-in Security</td>
+                                <td class="highlight-col"><span class="table-yes">&#10003;</span> Permission model</td>
+                                <td><span class="table-no">&#10007;</span></td>
+                                <td><span class="table-no">&#10007;</span></td>
+                                <td><span class="table-partial">~</span> DIY</td>
+                            </tr>
+                            <tr>
+                                <td>Community Ecosystem</td>
+                                <td class="highlight-col"><span class="table-yes">&#10003;</span> 1000s of servers</td>
+                                <td><span class="table-partial">~</span> Limited</td>
+                                <td><span class="table-yes">&#10003;</span> Good</td>
+                                <td><span class="table-no">&#10007;</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Getting Started -->
+    <section id="getting-started" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Quick Start</span>
+                <h2>Getting <span class="gradient-text">Started</span> with MCP</h2>
+                <p class="section-subtitle">Set up your first MCP connection in minutes</p>
+            </div>
+
+            <div class="gs-steps reveal">
+                <div class="gs-step">
+                    <div class="gs-step-num">1</div>
+                    <div class="gs-step-content">
+                        <h4>Choose Your MCP Client</h4>
+                        <p>Pick an application that supports MCP. The easiest way to get started:</p>
+                        <div class="gs-options">
+                            <span class="gs-option">Claude Desktop</span>
+                            <span class="gs-option">Cursor IDE</span>
+                            <span class="gs-option">VS Code + Copilot</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gs-step">
+                    <div class="gs-step-num">2</div>
+                    <div class="gs-step-content">
+                        <h4>Install an MCP Server</h4>
+                        <p>MCP servers are typically installed via npm or run as Docker containers:</p>
+                        <div class="gs-code">
+                            <code><span class="code-comment"># Install the filesystem MCP server</span></code><br>
+                            <code>npx -y @modelcontextprotocol/server-filesystem /path/to/folder</code><br><br>
+                            <code><span class="code-comment"># Or a database server</span></code><br>
+                            <code>npx -y @modelcontextprotocol/server-postgres postgres://localhost/mydb</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="gs-step">
+                    <div class="gs-step-num">3</div>
+                    <div class="gs-step-content">
+                        <h4>Configure the Connection</h4>
+                        <p>Add the MCP server to your client's configuration file:</p>
+                        <div class="gs-code">
+                            <code>{</code><br>
+                            <code>&nbsp;&nbsp;<span class="code-key">"mcpServers"</span>: {</code><br>
+                            <code>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">"filesystem"</span>: {</code><br>
+                            <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">"command"</span>: <span class="code-string">"npx"</span>,</code><br>
+                            <code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-key">"args"</span>: [<span class="code-string">"-y"</span>, <span class="code-string">"@modelcontextprotocol/server-filesystem"</span>, <span class="code-string">"/path"</span>]</code><br>
+                            <code>&nbsp;&nbsp;&nbsp;&nbsp;}</code><br>
+                            <code>&nbsp;&nbsp;}</code><br>
+                            <code>}</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="gs-step">
+                    <div class="gs-step-num">4</div>
+                    <div class="gs-step-content">
+                        <h4>Start Using It!</h4>
+                        <p>Your AI model now has access to the tools exposed by the server. Ask it to read files, query
+                        databases, or perform any action the server supports. The model discovers available tools automatically.</p>
+                        <div class="gs-example-prompt">
+                            <span class="gs-prompt-label">Example prompt:</span>
+                            "Read the README.md file in my project and suggest improvements."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: FAQ -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">FAQ</span>
+                <h2>Frequently Asked <span class="gradient-text-cyan">Questions</span></h2>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>Is MCP the same as Function Calling in GPT?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No. Function Calling is a proprietary feature built into specific models (GPT, Claude, etc.) that allows
+                        them to output structured tool calls. MCP is a <strong>transport protocol</strong> that sits between the model
+                        and the tools. Function Calling defines <em>how the model requests a tool</em>, while MCP defines
+                        <em>how tools are discovered, connected, and executed</em>. They work together — MCP uses function calling
+                        under the hood.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>Does MCP work with any AI model?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes. MCP is model-agnostic by design. It works with GPT, Claude, Gemini, Llama, Mistral, and any model
+                        that supports tool use. The protocol sits at the application layer, so switching models doesn't require
+                        rebuilding your MCP server integrations.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>Can I build my own MCP server?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. Official SDKs are available in <strong>TypeScript, Python, Java, Kotlin, C#,</strong> and
+                        <strong>Swift</strong>. You define the tools, resources, and prompts your server exposes, implement the
+                        handlers, and MCP takes care of the protocol communication. A basic MCP server can be built in under 100
+                        lines of code.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>Is MCP secure? Can the AI do anything it wants?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>MCP includes a <strong>consent &amp; permission model</strong>. The host application controls which
+                        servers the model can connect to, and users must approve tool calls before execution (or configure
+                        auto-approval for trusted servers). Servers define their own permission scopes, and all actions can be logged
+                        for audit trails.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>How is MCP different from LangChain?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>LangChain is a <strong>framework/library</strong> you import into your application code to orchestrate
+                        LLM workflows. MCP is a <strong>protocol/standard</strong> that defines how AI clients and tool servers
+                        communicate. They operate at different layers: LangChain is an orchestration framework (application code),
+                        MCP is a communication standard (protocol layer). In fact, LangChain can use MCP servers as tool providers.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                        <span>What happens if the MCP server goes down?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>MCP handles this gracefully. The client detects disconnection and can attempt reconnection. The AI model
+                        will be informed that the tool is unavailable and can adjust its behavior accordingly — falling back to
+                        other tools or informing the user. Servers can also send progress notifications for long-running operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">&#9672;</span> MCP & Transformer Explainer
+                </div>
+                <div class="footer-links">
+                    <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">MCP Documentation</a>
+                    <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer</a>
+                    <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a>
+                </div>
+                <p class="footer-note">Built for team knowledge sharing. Inspired by <a href="https://poloclub.github.io/transformer-explainer/" target="_blank">Transformer Explainer</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
